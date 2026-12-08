@@ -31,6 +31,9 @@
 
 (fset 'yes-or-no-p 'y-or-n-p)
 
+;; Term
+(setq xterm-update-cursor 'type)
+
 ;; Line-numbers
 (dolist (hook '(prog-mode-hook conf-mode-hook text-mode-hook))
   (add-hook hook #'display-line-numbers-mode 1))
@@ -40,6 +43,9 @@
 (setq dired-listing-switches "-al --group-directories-first"
       dired-mouse-drag-files t
       mouse-drag-and-drop-region-cross-program t)
+
+;; Treesit
+(setopt treesit-enabled-modes t)
 
 ;; Lsp
 (setq eglot-server-programs
@@ -112,35 +118,6 @@
   :after evil
   :config
   (evil-commentary-mode 1))
-
-(use-package evil-terminal-cursor-changer
-  :ensure t
-  :after evil
-  :hook
-  (tty-setup . evil-terminal-cursor-changer-activate))
-
-(use-package treesit-auto
-  :ensure t
-  :config
-  ;; (setq treesit-auto-install 'prompt
-  ;; 	treesit-auto-langs '(c
-  ;; 			     cpp
-  ;; 			     rust
-  ;; 			     kotlin
-  ;; 			     elixir
-  ;; 			     heex
-  ;; 			     lua
-  ;; 			     javascript
-  ;; 			     bash
-  ;; 			     html
-  ;; 			     css
-  ;; 			     markdown
-  ;; 			     org
-  ;; 			     ;; latex
-  ;; 			     typst))
-  ;; (treesit-auto-install-all)
-  (treesit-auto-add-to-auto-mode-alist)
-  (global-treesit-auto-mode 1))
 
 (use-package treesit-langs
   :vc (:url "https://github.com/emacs-tree-sitter/treesit-langs"
@@ -294,11 +271,6 @@
       (add-hook 'evil-insert-state-exit-hook
                 (lambda ()
                   (kill-local-variable 'global-hl-line-mode))))))
-
-(use-package xclip
-  :ensure t
-  :hook
-  (tty-setup . xclip-mode))
 
 ;; (use-package exwm
 ;;   :ensure t
